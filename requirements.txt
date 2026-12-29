@@ -23,6 +23,7 @@ opentelemetry-instrumentation-urllib==0.66b1
 opentelemetry-instrumentation-wsgi==0.66b1
 psycopg==3.3.6
 psycopg-binary==3.3.6 ; implementation_name != 'pypy'
+psycopg2==2.9.13
 requests==2.34.2
 ./rws-common[otel]
 sqlalchemy==2.0.55
