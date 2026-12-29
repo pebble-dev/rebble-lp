@@ -1,7 +1,4 @@
-FROM python:3.6-alpine
-RUN apk add --update build-base libffi-dev zlib-dev
-RUN apk add --update postgresql-dev
-RUN pip install gunicorn google-python-cloud-debugger
+FROM python:3.14-slim
 ADD . /code
 WORKDIR /code
 RUN pip install -r requirements.txt

@@ -10,7 +10,7 @@
 
 from flask import Flask, jsonify
 from werkzeug.middleware.proxy_fix import ProxyFix
-from rws_common import honeycomb
+from rws_common import otel
 
 from .settings import config
 
@@ -21,8 +21,7 @@ app = Flask(__name__)
 app.config.update(**config)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 
-honeycomb.init(app, 'languages')
-honeycomb.sample_routes['api.languages'] = 10
+otel.init_app(app, 'languages', sample_routes={'api.languages': 10})
 
 init_models(app)
 init_api(app)
